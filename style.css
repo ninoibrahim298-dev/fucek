@@ -1,0 +1,378 @@
+/* ==================== RESET & BASE ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    "Comic Sans MS", "Trebuchet MS", "Segoe UI", Tahoma, Geneva, Verdana,
+    sans-serif;
+  background:
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(255, 0, 204, 0.25) 0%,
+      rgba(255, 0, 204, 0) 35%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(0, 229, 255, 0.25) 0%,
+      rgba(0, 229, 255, 0) 35%
+    ),
+    radial-gradient(
+      circle at 40% 90%,
+      rgba(255, 230, 0, 0.25) 0%,
+      rgba(255, 230, 0, 0) 40%
+    ),
+    linear-gradient(135deg, #ffeefc 0%, #e7fbff 50%, #fff3d6 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* ==================== CONTAINER & LAYOUT ==================== */
+.container {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.letter {
+  background: #ffffff;
+  border-radius: 6px;
+  border: 5px solid rgba(255, 0, 204, 0.65);
+  box-shadow:
+    10px 10px 0 rgba(0, 229, 255, 0.45),
+    0 18px 40px rgba(0, 0, 0, 0.12);
+  padding: 60px 40px;
+  position: relative;
+  opacity: 0;
+  animation: fadeInLetter 1s ease-in-out forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes fadeInLetter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== DECORATIVE ELEMENTS ==================== */
+.decorative-top {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: fadeIn 1.5s ease-in-out 0.5s forwards;
+}
+
+.decorative-emoji {
+  font-size: 34px;
+  filter: drop-shadow(3px 3px 0 rgba(0, 229, 255, 0.25))
+    drop-shadow(-2px -2px 0 rgba(255, 0, 204, 0.25));
+  transform: rotate(-2deg);
+}
+
+.heart {
+  font-size: 24px;
+  animation: pulse 2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.heart:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.heart:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.heart:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h1 {
+  font-size: 48px;
+  color: #ff00cc;
+  margin-bottom: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  -webkit-text-stroke: 3px rgba(0, 229, 255, 0.9);
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out 0.7s forwards;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #00e5ff;
+  margin-bottom: 40px;
+  font-style: italic;
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out 1s forwards;
+  text-shadow: 2px 2px 0 rgba(255, 0, 204, 0.25);
+}
+
+/* ==================== MESSAGE CONTAINER ==================== */
+.message-closed {
+  padding: 30px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 0, 204, 0.15) 0%,
+    rgba(0, 229, 255, 0.15) 100%
+  );
+  border-radius: 10px;
+  margin-bottom: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out 1.2s forwards;
+  border: 3px solid #ff00cc;
+  will-change: transform, border-color, box-shadow;
+  box-shadow: 6px 6px 0 rgba(0, 229, 255, 0.35);
+}
+
+.message-closed:hover {
+  transform: translateY(-5px) rotate(-0.3deg);
+  box-shadow: 8px 8px 0 rgba(0, 229, 255, 0.45);
+}
+
+/* Hide closed message when letter opens */
+.message-closed.hidden {
+  display: none;
+}
+
+.click-hint {
+  font-size: 14px;
+  color: #00e5ff;
+  margin-bottom: 10px;
+  font-weight: 800;
+  text-shadow: 2px 2px 0 rgba(255, 0, 204, 0.25);
+}
+
+.envelope-icon {
+  font-size: 40px;
+  margin: 15px 0;
+}
+
+/* ==================== OPEN MESSAGE ==================== */
+.message-open {
+  display: none;
+  text-align: left;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.message-open.show {
+  display: block;
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-open p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #062b3a;
+  margin-bottom: 20px;
+  font-family:
+    "Comic Sans MS", "Trebuchet MS", "Segoe UI", Tahoma, Geneva, Verdana,
+    sans-serif;
+  text-shadow: 1px 1px 0 rgba(255, 0, 204, 0.12);
+}
+
+.message-open p:first-child {
+  font-style: italic;
+  color: #ff00cc;
+  margin-bottom: 30px;
+  -webkit-text-stroke: 1px rgba(0, 229, 255, 0.6);
+}
+
+.signature {
+  margin-top: 30px;
+  font-style: italic;
+  color: #00e5ff;
+  font-size: 18px;
+  -webkit-text-stroke: 1px rgba(255, 0, 204, 0.55);
+}
+
+/* ==================== ACTION BUTTONS ==================== */
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 40px;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.action-buttons.after-open {
+  margin-top: 22px;
+}
+
+.action-buttons.show {
+  animation: fadeIn 0.6s ease-out 0.3s forwards;
+}
+
+button {
+  padding: 12px 26px;
+  font-size: 16px;
+  border: 4px solid rgba(0, 229, 255, 0.9);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family:
+    "Comic Sans MS", "Trebuchet MS", "Segoe UI", Tahoma, Geneva, Verdana,
+    sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  will-change: transform, box-shadow;
+  box-shadow: 6px 6px 0 rgba(255, 0, 204, 0.35);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff00cc 0%, #00e5ff 100%);
+  color: #001018;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) rotate(-0.5deg);
+  box-shadow: 10px 10px 0 rgba(0, 229, 255, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #ff00cc;
+  border: 4px solid rgba(255, 0, 204, 0.95);
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 229, 255, 0.08);
+  transform: translateY(-2px) rotate(0.5deg);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* ==================== FLOATING HEARTS ==================== */
+.floating-hearts {
+  position: fixed;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 38px;
+  opacity: 0.95;
+  will-change: transform;
+  transform: rotate(-2deg) scale(1);
+
+  filter: drop-shadow(2px 2px 0 rgba(255, 0, 204, 0.25))
+    drop-shadow(-2px -2px 0 rgba(0, 229, 255, 0.25));
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(100px);
+    opacity: 0;
+  }
+}
+
+.floating-heart.active {
+  animation: float 6s ease-in infinite;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 600px) {
+  .letter {
+    padding: 40px 25px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .message-open p {
+    font-size: 15px;
+  }
+
+  button {
+    padding: 10px 25px;
+    font-size: 14px;
+  }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus states for keyboard navigation */
+button:focus {
+  outline: 4px solid rgba(0, 229, 255, 0.95);
+  outline-offset: 3px;
+}
+
+.message-closed:focus {
+  outline: 4px solid rgba(255, 0, 204, 0.95);
+  outline-offset: 3px;
+}

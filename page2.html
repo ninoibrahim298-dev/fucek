@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halaman 3</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Style tambahan untuk bingkai foto kamu */
+      .photo-frame {
+        width: 100%;
+        max-width: 350px; /* Mengatur ukuran maksimal foto agar pas di surat */
+        margin: 20px auto;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow:
+          10px 10px 0 rgba(0, 229, 255, 0.35),
+          0 10px 25px rgba(0, 0, 0, 0.12);
+        border: 6px solid rgba(255, 0, 204, 0.95); /* polaroid-neon */
+        transform: rotate(-2deg);
+        transition: transform 0.25s ease;
+        position: relative;
+      }
+
+      .photo-frame::after {
+        content: "";
+        position: absolute;
+        inset: -10px;
+        border: 4px dashed rgba(0, 229, 255, 0.75);
+        border-radius: 18px;
+        pointer-events: none;
+        transform: rotate(1.5deg);
+      }
+
+      .photo-frame:hover {
+        transform: rotate(0deg) scale(1.03);
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: saturate(1.15) contrast(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="letter" style="max-width: 700px">
+        <h1
+          style="
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          "
+        >
+          to animal of human
+        </h1>
+        <p class="subtitle" style="margin-bottom: 25px">FUCK OFF.</p>
+
+        <div class="message-open show">
+          <div class="photo-frame">
+            <img src="fucek.jpg" alt="Foto Kenangan Kita" />
+          </div>
+
+          <p>.</p>
+          <p class="signature"></p>
+        </div>
+
+        <div class="action-buttons show">
+          <button class="btn-secondary" onclick="location.href = 'index.htm'">
+            ⬅️ Back to Home
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
